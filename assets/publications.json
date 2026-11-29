@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-22",
+ "updated": "2026-11-29",
  "count": 69,
  "sources": {
   "manual": 0,
@@ -110,7 +110,7 @@
    "title": "Application of a Squirrel Cage Induction Machine as a Dynamometer for Motor Heat-run Tests",
    "year": 2024,
    "venue": "IEEE ANDESCON",
-   "authors": "Srijana Shrestha, P. Moses, J. Cai",
+   "authors": "Srijana Shrestha, P. Moses, Jie Cai",
    "doi": "10.1109/ANDESCON61840.2024.10755786",
    "url": "https://doi.org/10.1109/ANDESCON61840.2024.10755786",
    "source": "semantic-scholar"
