@@ -6,7 +6,7 @@
 <title>Research — Power Quality &amp; Resilience Lab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=20">
+<link rel="stylesheet" href="assets/styles.css?v=21">
 </head>
 <body>
 <header class="site-header">
@@ -102,10 +102,14 @@
       <p>In addition to various ac/dc bench top variable power supplies, the laboratory has a 480 V three-phase feeder which is serviced by a dedicated 12.47 kV / 480 V transformer. 480 V and 208 V three-phase sources are available throughout the facility. The total testing power available is approximately 400 kVA. The facility has a fully instrumented control room with state-of-the-art protection, automation and control systems that realize supervisory control and data acquisition (SCADA) of cyber-physical systems used in utilities.</p>
     </div>
 
-    <div class="news-gallery" style="margin-top:26px;">
-      <img src="assets/img/research/facility-solar-panels.jpg" alt="Solar photovoltaic panel array in the PQR Lab high bay" loading="lazy">
-      <img src="assets/img/research/facility-control-room.jpg" alt="SCADA control room with battery management and power monitoring displays" loading="lazy">
-      <img src="assets/img/research/facility-highbay.jpg" alt="PQR Lab high bay testing floor with switchgear and PPE station" loading="lazy">
+    <!-- Facility photo marquee: add or remove <img> lines inside .photo-marquee-track.
+         app.js repeats them automatically so the strip loops seamlessly. -->
+    <div class="photo-marquee" style="margin-top:26px;">
+      <div class="photo-marquee-track">
+        <img src="assets/img/research/facility-solar-panels.jpg" alt="Solar photovoltaic panel array in the PQR Lab high bay" loading="lazy">
+        <img src="assets/img/research/facility-control-room.jpg" alt="SCADA control room with battery management and power monitoring displays" loading="lazy">
+        <img src="assets/img/research/facility-highbay.jpg" alt="PQR Lab high bay testing floor with switchgear and PPE station" loading="lazy">
+      </div>
     </div>
 
     <div class="grid cols-2" style="margin-top:26px;">
@@ -177,7 +181,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/app.js?v=19"></script>
+<script src="assets/app.js?v=20"></script>
 <script>
 /* Custom mini scrollbar for the sponsor strip (native overlay scrollbars
    auto-hide, so we draw and drive our own visible one). */

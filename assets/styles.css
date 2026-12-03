@@ -513,6 +513,27 @@ img { max-width: 100%; display: block; }
   border: 1px solid var(--line); box-shadow: var(--shadow); background: #eef2f7;
 }
 
+/* Scrolling photo strip (research page). app.js clones the images so the
+   track can slide left by exactly one copy and loop without a seam. */
+.photo-marquee {
+  overflow: hidden; position: relative;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.photo-marquee-track { display: flex; width: max-content; }
+.photo-marquee.ready .photo-marquee-track { animation: photo-marquee var(--marquee-duration, 40s) linear infinite; }
+.photo-marquee:hover .photo-marquee-track { animation-play-state: paused; }
+.photo-marquee img {
+  width: 330px; height: 220px; object-fit: cover; flex: none; margin-right: 14px;
+  border-radius: 12px; border: 1px solid var(--line); background: #eef2f7;
+}
+@keyframes photo-marquee { to { transform: translateX(-50%); } }
+@media (max-width: 620px) { .photo-marquee img { width: 240px; height: 160px; } }
+@media (prefers-reduced-motion: reduce) {
+  .photo-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .photo-marquee.ready .photo-marquee-track { animation: none; }
+}
+
 /* Photo viewer (opened by app.js when a gallery image is clicked) */
 .lightbox {
   position: fixed; inset: 0; z-index: 1000; display: none;

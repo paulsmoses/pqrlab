@@ -87,11 +87,37 @@ document.addEventListener('click', function (e) {
   });
 })();
 
+/* Scrolling photo strip: repeat the photo set until it is wider than the
+   strip, then append one full copy (hidden from screen readers) so sliding
+   the track left by 50% loops seamlessly. Speed scales with the photo count. */
+(function () {
+  document.querySelectorAll('.photo-marquee').forEach(function (box) {
+    var track = box.querySelector('.photo-marquee-track');
+    if (!track) return;
+    var originals = Array.prototype.slice.call(track.children);
+    if (!originals.length) return;
+    var itemW = originals[0].getBoundingClientRect().width + 14 || 344;
+    var setW = itemW * originals.length, copies = 1;
+    while (setW * copies < box.clientWidth) copies++;
+    function addCopy() {
+      originals.forEach(function (el) {
+        var c = el.cloneNode(true);
+        c.setAttribute('aria-hidden', 'true');
+        c.alt = '';
+        track.appendChild(c);
+      });
+    }
+    for (var k = 1; k < copies * 2; k++) addCopy();
+    box.style.setProperty('--marquee-duration', Math.round(setW * copies / 40) + 's');
+    box.classList.add('ready');
+  });
+})();
+
 /* Photo viewer: click any image in a news gallery (or article figure) to see
    it full size. Arrow keys / buttons step through the gallery; Esc or a click
    on the backdrop closes it. */
 (function () {
-  var sel = '.news-gallery img, .article-figure img, .prose .blocks-gallery-grid img';
+  var sel = '.news-gallery img, .article-figure img, .prose .blocks-gallery-grid img, .photo-marquee img:not([aria-hidden])';
   var imgs = Array.prototype.slice.call(document.querySelectorAll(sel));
   if (!imgs.length) return;
   var box = document.createElement('div');
