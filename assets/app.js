@@ -86,3 +86,42 @@ document.addEventListener('click', function (e) {
     el.setAttribute('href', 'mailto:' + user + '@' + domain);
   });
 })();
+
+/* Photo viewer: click any image in a news gallery (or article figure) to see
+   it full size. Arrow keys / buttons step through the gallery; Esc or a click
+   on the backdrop closes it. */
+(function () {
+  var sel = '.news-gallery img, .article-figure img, .prose .blocks-gallery-grid img';
+  var imgs = Array.prototype.slice.call(document.querySelectorAll(sel));
+  if (!imgs.length) return;
+  var box = document.createElement('div');
+  box.className = 'lightbox';
+  box.innerHTML = '<button class="lb-close" aria-label="Close">×</button>' +
+    '<button class="lb-prev" aria-label="Previous photo">‹</button>' +
+    '<img alt=""><button class="lb-next" aria-label="Next photo">›</button>';
+  document.body.appendChild(box);
+  var big = box.querySelector('img'), i = 0;
+  function show(n) {
+    i = (n + imgs.length) % imgs.length;
+    big.src = imgs[i].currentSrc || imgs[i].src;
+    big.alt = imgs[i].alt;
+    box.classList.add('open');
+    box.classList.toggle('single', imgs.length < 2);
+  }
+  function close() { box.classList.remove('open'); }
+  imgs.forEach(function (im, n) {
+    im.style.cursor = 'zoom-in';
+    im.addEventListener('click', function (e) { e.preventDefault(); show(n); });
+  });
+  box.addEventListener('click', function (e) {
+    if (e.target.closest('.lb-prev')) show(i - 1);
+    else if (e.target.closest('.lb-next')) show(i + 1);
+    else if (e.target !== big) close();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!box.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(i - 1);
+    if (e.key === 'ArrowRight') show(i + 1);
+  });
+})();
